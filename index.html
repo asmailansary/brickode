@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23000'/%3E%3Crect x='21' y='19' width='22' height='7' rx='2' fill='%23E8590C'/%3E%3Crect x='21' y='28.5' width='10' height='7' rx='2' fill='white'/%3E%3Crect x='33' y='28.5' width='10' height='7' rx='2' fill='white'/%3E%3Crect x='21' y='38' width='22' height='7' rx='2' fill='white' fill-opacity='.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@300;400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
   :root{--accent:#FF6A1A;--txt:#FFFFFF;--dim:rgba(235,240,250,.80);--line:rgba(255,255,255,.26);--bg:#0B1222;--bg2:#111A2E;--bg3:#16213A}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -117,15 +117,11 @@
     background-size:34px 34px;background-position:0 0,17px 17px;transform:rotate(0deg);
     -webkit-mask-image:radial-gradient(circle,#000 20%,transparent 65%);mask-image:radial-gradient(circle,#000 20%,transparent 65%)}
   .ansar-panel::after{content:"";position:absolute;inset:22px;border:1px solid rgba(212,175,95,.35);border-radius:28px}
-  .ansar-mark{position:relative;width:50%;aspect-ratio:819/642;
-    -webkit-mask:url(assets/ansar-mark.png) center/contain no-repeat;mask:url(assets/ansar-mark.png) center/contain no-repeat;
-    background:linear-gradient(115deg,#B48A38 0%,#E9CD86 30%,#FFF3C9 45%,#E9CD86 60%,#B48A38 100%);background-size:250% 100%;
-    animation:sheen 7s ease-in-out infinite;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
-  @keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+  .ansar-logo{position:relative;width:46%;max-width:240px;height:auto;border-radius:10.5%;box-shadow:0 18px 50px rgba(0,0,0,.45)}
   .work.feature .info{position:relative;display:flex;flex-direction:column;justify-content:center;padding:44px}
   .work.feature .tag{color:#D4AF5F}
-  .work.feature .name{position:relative;margin-top:14px;font-family:"Amiri",serif;font-weight:700;font-size:clamp(26px,2.6vw,38px);line-height:1.5}
-  html[lang="en"] .work.feature .name,html[lang="fr"] .work.feature .name{font-family:"Barlow";font-weight:600;line-height:1.25;letter-spacing:.01em}
+  .work.feature .name{position:relative;margin-top:14px;font-weight:600;font-size:clamp(24px,2.4vw,34px);line-height:1.5}
+  html[lang="en"] .work.feature .name,html[lang="fr"] .work.feature .name{line-height:1.25}
   .work.feature .desc{position:relative;margin-top:14px;font-size:16px;line-height:1.9;color:var(--dim);max-width:520px}
   .work.feature .site{font-size:15px;font-weight:500;letter-spacing:.12em;color:var(--dim);margin-top:22px}
   .work.feature:hover .go{color:#D4AF5F}
@@ -298,7 +294,7 @@
   <h2 class="rv" data-i="h7"></h2>
   <div class="works-grid">
     <a class="work feature rv" href="https://www.oswkh.com" target="_blank" rel="noopener">
-      <div class="ansar-panel"><div class="ansar-mark" role="img" aria-label="شعار قبيلة الأنصار"></div></div>
+      <div class="ansar-panel"><img class="ansar-logo" src="assets/ansar-logo.png" alt="شعار قبيلة الأنصار"></div>
       <div class="info">
         <span class="tag" data-i="w1t"></span>
         <span class="name" data-i="w1n"></span>
