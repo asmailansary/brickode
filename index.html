@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بريكود | Brickode — من الفكرة إلى الانطلاق</title>
+<meta name="description" content="بريكود شركة تقنية تبني المواقع والتطبيقات من الفكرة حتى الانطلاق، وتحسّن أمان مواقع الشركات وتقدّم الاستشارات التقنية.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230B1F3A'/%3E%3Crect x='21' y='19' width='22' height='7' rx='2' fill='%23E8590C'/%3E%3Crect x='21' y='28.5' width='10' height='7' rx='2' fill='white'/%3E%3Crect x='33' y='28.5' width='10' height='7' rx='2' fill='white'/%3E%3Crect x='21' y='38' width='22' height='7' rx='2' fill='white' fill-opacity='.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F3A; --navy-2:#132B4F; --accent:#E8590C; --ink:#1A2233;
+    --muted:#5B6575; --bg:#F5F7FA; --card:#FFFFFF; --line:#E3E8EF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* الشريط العلوي */
+  header{position:sticky;top:0;z-index:10;background:rgba(11,31,58,.96);backdrop-filter:blur(8px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;direction:ltr}
+  .brand svg{width:38px;height:38px}
+  .word{font-family:"Space Grotesk",sans-serif;font-size:24px;letter-spacing:-.5px;color:#fff}
+  .word b{font-weight:700}.word span{color:var(--accent)}
+  .links{display:flex;gap:26px;color:#C9D2E0;font-size:15px}
+  .links a:hover{color:#fff}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:12px 26px;border-radius:12px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.35)}
+
+  /* الواجهة */
+  .hero{background:var(--navy);color:#fff;padding:90px 0 110px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:auto -10% -40% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(232,89,12,.22),transparent 65%)}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  .tag{display:inline-block;font-size:14px;color:var(--accent);border:1px solid rgba(232,89,12,.5);padding:4px 14px;border-radius:99px;margin-bottom:20px}
+  .hero h1{font-size:50px;line-height:1.35;font-weight:700;margin-bottom:18px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{font-size:18px;color:#C9D2E0;max-width:540px;margin-bottom:32px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .wall{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}
+  .wall i{display:block;height:46px;border-radius:8px;background:rgba(255,255,255,.08)}
+  .wall i.w2{grid-column:span 2}.wall i.o{background:var(--accent)}.wall i.h{background:rgba(255,255,255,.22)}
+
+  /* الأقسام */
+  section{padding:90px 0}
+  .head{text-align:center;max-width:640px;margin:0 auto 50px}
+  .head small{color:var(--accent);font-weight:700;letter-spacing:1px}
+  .head h2{font-size:34px;margin:6px 0 10px;color:var(--navy)}
+  .head p{color:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:box-shadow .2s,transform .2s}
+  .card:hover{box-shadow:0 14px 34px rgba(11,31,58,.08);transform:translateY(-3px)}
+  .ico{width:50px;height:50px;border-radius:14px;background:#FFF1E9;display:grid;place-items:center;margin-bottom:16px}
+  .ico svg{width:26px;height:26px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:20px;color:var(--navy);margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15.5px}
+  .card.partner{background:var(--navy);border-color:var(--navy)}
+  .card.partner h3{color:#fff}.card.partner p{color:#C9D2E0}
+  .card.partner .ico{background:rgba(255,255,255,.1)}
+
+  /* طريقة العمل */
+  .steps{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
+  .step{text-align:center;padding:10px}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:52px;height:52px;margin:0 auto 14px;border-radius:14px;background:var(--navy);color:#fff;font-family:"Space Grotesk";font-weight:700;font-size:22px}
+  .step:last-child::before{background:var(--accent)}
+  .step h4{color:var(--navy);font-size:18px}
+  .step p{color:var(--muted);font-size:14.5px}
+
+  /* الأعمال */
+  .soon{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:50px 20px;text-align:center;color:var(--muted)}
+
+  /* التواصل */
+  .contact{background:var(--navy);color:#fff;border-radius:26px;padding:56px 30px;text-align:center}
+  .contact h2{font-size:32px;margin-bottom:10px}
+  .contact p{color:#C9D2E0;margin-bottom:26px}
+  .mail{direction:ltr;display:inline-block;font-family:"Space Grotesk";font-size:20px;margin-top:18px;color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
+
+  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px}
+
+  /* الجوال */
+  @media (max-width:860px){
+    .links{display:none}
+    .hero{padding:60px 0 80px}
+    .hero .wrap{grid-template-columns:1fr}
+    .hero h1{font-size:34px}
+    .wall{max-width:320px}
+    .grid{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr 1fr}
+    section{padding:64px 0}
+    .head h2{font-size:28px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="بريكود - الرئيسية">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="15" fill="#132B4F"/>
+        <path d="M17 22 L9 32 L17 42" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M47 22 L55 32 L47 42" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="21" y="19" width="22" height="7" rx="2" fill="#E8590C"/>
+        <rect x="21" y="28.5" width="10" height="7" rx="2" fill="#fff"/>
+        <rect x="33" y="28.5" width="10" height="7" rx="2" fill="#fff"/>
+        <rect x="21" y="38" width="22" height="7" rx="2" fill="#fff" fill-opacity=".5"/>
+      </svg>
+      <span class="word"><b>brick</b><span>ode</span></span>
+    </a>
+    <nav class="links">
+      <a href="#services">خدماتنا</a>
+      <a href="#how">طريقة العمل</a>
+      <a href="#work">أعمالنا</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <a href="#contact" class="btn">ابدأ مشروعك</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">من الفكرة إلى الانطلاق</span>
+      <h1>نبني مشروعك الرقمي<br><em>طوبة طوبة</em></h1>
+      <p>في بريكود ندرس فكرتك، ونبني موقعك أو تطبيقك من الصفر حتى يوم الانطلاق، ونحمي مواقع الشركات ونرفع مستوى أمانها.</p>
+      <div class="cta">
+        <a href="#contact" class="btn">احجز استشارة</a>
+        <a href="#services" class="btn ghost">اكتشف خدماتنا</a>
+      </div>
+    </div>
+    <div class="wall" aria-hidden="true">
+      <i class="w2 o"></i><i class="w2 h"></i>
+      <i></i><i class="w2 h"></i><i></i>
+      <i class="w2"></i><i class="w2 h"></i>
+      <i class="h"></i><i class="w2"></i><i class="h"></i>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <small>خدماتنا</small>
+      <h2>كل ما يحتاجه مشروعك في مكان واحد</h2>
+      <p>نرافقك في كل مرحلة، من أول فكرة إلى ما بعد الإطلاق.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div>
+        <h3>الاستشارات التقنية</h3>
+        <p>نجلس معك ونفهم هدفك، ونقترح الحل التقني الأنسب لمشروعك وميزانيتك.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h3>دراسة الفكرة</h3>
+        <p>نحلّل فكرتك ونرسم خطتها: المزايا، والمراحل، والتقنيات المطلوبة قبل البدء.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M10 9l-2 2 2 2M14 9l2 2-2 2"/></svg></div>
+        <h3>بناء المواقع</h3>
+        <p>مواقع سريعة واحترافية تعمل على الجوال والكمبيوتر، من التصميم حتى النشر.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>بناء التطبيقات</h3>
+        <p>تطبيقات عملية وسهلة الاستخدام، نبنيها معك من الفكرة حتى الانطلاق.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <h3>إصلاح المشاكل البرمجية</h3>
+        <p>نكتشف الأعطال والبطء في مواقع الشركات ونعالجها حتى يعمل الموقع بكفاءة.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>رفع مستوى الأمان</h3>
+        <p>نفحص موقعك ونسدّ ثغراته، ونرفع حمايته وحماية بيانات عملائك إلى أعلى المستويات.</p>
+      </div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr;margin-top:20px">
+      <div class="card partner">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+        <h3>شريك في هندسة الأنظمة المدمجة</h3>
+        <p>نساهم كشريك تقني في مشاريع الأنظمة المدمجة والأجهزة الذكية، من البرمجة إلى ربط القطع الإلكترونية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="steps">
+  <div class="wrap">
+    <div class="head">
+      <small>طريقة العمل</small>
+      <h2>خمس خطوات من الفكرة إلى الانطلاق</h2>
+    </div>
+    <div class="flow">
+      <div class="step"><h4>الفكرة</h4><p>نسمع منك ونفهم هدفك</p></div>
+      <div class="step"><h4>الدراسة</h4><p>نخطط المزايا والمراحل</p></div>
+      <div class="step"><h4>التصميم</h4><p>نرسم الشكل وتعتمده</p></div>
+      <div class="step"><h4>البناء</h4><p>نبرمج ونختبر ونؤمّن</p></div>
+      <div class="step"><h4>الانطلاق</h4><p>ننشر ونتابع بعد الإطلاق</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head">
+      <small>أعمالنا</small>
+      <h2>مشاريع بنيناها</h2>
+    </div>
+    <div class="soon">نضيف أعمالنا هنا قريباً</div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <h2>عندك فكرة؟ خلنا نبنيها معك</h2>
+      <p>راسلنا واحكِ لنا عن مشروعك، ونرد عليك في أقرب وقت.</p>
+      <a href="mailto:brickode@outlook.sa" class="btn">راسلنا بالإيميل</a><br>
+      <a href="mailto:brickode@outlook.sa" class="mail">brickode@outlook.sa</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 بريكود Brickode — جميع الحقوق محفوظة</div>
+</footer>
+
+</body>
+</html>
