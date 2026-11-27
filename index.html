@@ -3,236 +3,358 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بريكود | Brickode — من الفكرة إلى الانطلاق</title>
-<meta name="description" content="بريكود شركة تقنية تبني المواقع والتطبيقات من الفكرة حتى الانطلاق، وتحسّن أمان مواقع الشركات وتقدّم الاستشارات التقنية.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230B1F3A'/%3E%3Crect x='21' y='19' width='22' height='7' rx='2' fill='%23E8590C'/%3E%3Crect x='21' y='28.5' width='10' height='7' rx='2' fill='white'/%3E%3Crect x='33' y='28.5' width='10' height='7' rx='2' fill='white'/%3E%3Crect x='21' y='38' width='22' height='7' rx='2' fill='white' fill-opacity='.5'/%3E%3C/svg%3E">
+<title>Brickode</title>
+<meta name="description" content="Brickode — From idea to launch. Websites, applications, security and embedded systems.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23000'/%3E%3Crect x='21' y='19' width='22' height='7' rx='2' fill='%23E8590C'/%3E%3Crect x='21' y='28.5' width='10' height='7' rx='2' fill='white'/%3E%3Crect x='33' y='28.5' width='10' height='7' rx='2' fill='white'/%3E%3Crect x='21' y='38' width='22' height='7' rx='2' fill='white' fill-opacity='.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --navy:#0B1F3A; --navy-2:#132B4F; --accent:#E8590C; --ink:#1A2233;
-    --muted:#5B6575; --bg:#F5F7FA; --card:#FFFFFF; --line:#E3E8EF;
-  }
+  :root{--accent:#E8590C;--txt:#F2F2F2;--dim:rgba(242,242,242,.62);--line:rgba(255,255,255,.14)}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8}
+  html{scroll-behavior:smooth;background:#000}
+  body{background:#000;color:var(--txt);font-family:"Barlow",sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+  html[lang="ar"] body{font-family:"Noto Kufi Arabic",sans-serif}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-  /* الشريط العلوي */
-  header{position:sticky;top:0;z-index:10;background:rgba(11,31,58,.96);backdrop-filter:blur(8px)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .brand{display:flex;align-items:center;gap:10px;direction:ltr}
-  .brand svg{width:38px;height:38px}
-  .word{font-family:"Space Grotesk",sans-serif;font-size:24px;letter-spacing:-.5px;color:#fff}
-  .word b{font-weight:700}.word span{color:var(--accent)}
-  .links{display:flex;gap:26px;color:#C9D2E0;font-size:15px}
-  .links a:hover{color:#fff}
-  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:12px 26px;border-radius:12px;transition:transform .15s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.35)}
+  /* ===== Header ===== */
+  header{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .4s}
+  header.solid{background:rgba(0,0,0,.82);backdrop-filter:blur(10px)}
+  .bar{max-width:1440px;margin:0 auto;height:84px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:12px;direction:ltr}
+  .logo svg{width:34px;height:34px}
+  .logo b{font-family:"Barlow";font-weight:600;font-size:20px;letter-spacing:.32em;text-transform:uppercase}
+  .menu{display:flex;gap:38px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+  html[lang="ar"] .menu{letter-spacing:0;font-size:14px}
+  .menu a{opacity:.85;transition:opacity .2s}.menu a:hover{opacity:1}
+  .langs{display:flex;gap:4px;direction:ltr}
+  .langs button{font-family:"Barlow";font-size:12px;letter-spacing:.16em;padding:8px 10px;opacity:.5;border-bottom:1px solid transparent;transition:.2s}
+  .langs button.on{opacity:1;border-color:var(--accent)}
+  .langs button:hover{opacity:1}
 
-  /* الواجهة */
-  .hero{background:var(--navy);color:#fff;padding:90px 0 110px;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;inset:auto -10% -40% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(232,89,12,.22),transparent 65%)}
-  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-  .tag{display:inline-block;font-size:14px;color:var(--accent);border:1px solid rgba(232,89,12,.5);padding:4px 14px;border-radius:99px;margin-bottom:20px}
-  .hero h1{font-size:50px;line-height:1.35;font-weight:700;margin-bottom:18px}
-  .hero h1 em{font-style:normal;color:var(--accent)}
-  .hero p{font-size:18px;color:#C9D2E0;max-width:540px;margin-bottom:32px}
-  .cta{display:flex;gap:14px;flex-wrap:wrap}
-  .wall{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}
-  .wall i{display:block;height:46px;border-radius:8px;background:rgba(255,255,255,.08)}
-  .wall i.w2{grid-column:span 2}.wall i.o{background:var(--accent)}.wall i.h{background:rgba(255,255,255,.22)}
+  /* ===== Full-screen panels ===== */
+  .panel{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid #0d0d0d}
+  .panel .art{position:absolute;inset:0;z-index:0}
+  .panel .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.15) 100%)}
+  .content{position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto;padding:0 5vw 12vh}
+  .kicker{display:block;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim);margin-bottom:18px}
+  html[lang="ar"] .kicker{letter-spacing:.05em;font-size:14px}
+  h1,h2{font-weight:500;text-transform:uppercase;line-height:1.05;letter-spacing:.02em;max-width:900px}
+  h1{font-size:clamp(42px,7vw,96px)}
+  h2{font-size:clamp(34px,5vw,64px)}
+  html[lang="ar"] h1,html[lang="ar"] h2{font-weight:400;line-height:1.45;text-transform:none;letter-spacing:0}
+  html[lang="ar"] h1{font-size:clamp(36px,5.6vw,76px)}
+  html[lang="ar"] h2{font-size:clamp(30px,4.2vw,54px)}
+  .lead{margin-top:22px;max-width:520px;font-size:17px;line-height:1.75;color:var(--dim);font-weight:300}
+  html[lang="ar"] .lead{font-size:16px;line-height:2}
+  .cta{display:inline-block;margin-top:38px;padding:17px 44px;border:2px solid var(--txt);font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;transition:background .3s,color .3s}
+  html[lang="ar"] .cta{letter-spacing:0;font-size:14px}
+  .cta:hover{background:var(--txt);color:#000}
+  .num{position:absolute;z-index:2;top:120px;inset-inline-end:5vw;font-family:"Barlow";font-weight:300;font-size:14px;letter-spacing:.3em;color:var(--dim)}
+  .scroll{position:absolute;z-index:2;bottom:4vh;left:50%;transform:translateX(-50%);width:1px;height:56px;background:linear-gradient(var(--txt),transparent);animation:drip 2.2s infinite}
+  @keyframes drip{0%{opacity:0;transform:translate(-50%,-14px)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,14px)}}
 
-  /* الأقسام */
-  section{padding:90px 0}
-  .head{text-align:center;max-width:640px;margin:0 auto 50px}
-  .head small{color:var(--accent);font-weight:700;letter-spacing:1px}
-  .head h2{font-size:34px;margin:6px 0 10px;color:var(--navy)}
-  .head p{color:var(--muted)}
+  /* line-art scenes */
+  .art svg{position:absolute;inset-block-start:10%;inset-inline-end:4vw;width:min(58vw,760px);height:auto;opacity:.9}
+  .art svg *{vector-effect:non-scaling-stroke}
+  .stroke{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1}
+  .stroke.faint{stroke:rgba(255,255,255,.18)}
+  .stroke.hot{stroke:var(--accent);stroke-width:1.5}
+  .glow{filter:drop-shadow(0 0 18px rgba(232,89,12,.55))}
+  #sky{position:absolute;inset:0;width:100%;height:100%}
 
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:box-shadow .2s,transform .2s}
-  .card:hover{box-shadow:0 14px 34px rgba(11,31,58,.08);transform:translateY(-3px)}
-  .ico{width:50px;height:50px;border-radius:14px;background:#FFF1E9;display:grid;place-items:center;margin-bottom:16px}
-  .ico svg{width:26px;height:26px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .card h3{font-size:20px;color:var(--navy);margin-bottom:6px}
-  .card p{color:var(--muted);font-size:15.5px}
-  .card.partner{background:var(--navy);border-color:var(--navy)}
-  .card.partner h3{color:#fff}.card.partner p{color:#C9D2E0}
-  .card.partner .ico{background:rgba(255,255,255,.1)}
-
-  /* طريقة العمل */
-  .steps{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
-  .step{text-align:center;padding:10px}
-  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:52px;height:52px;margin:0 auto 14px;border-radius:14px;background:var(--navy);color:#fff;font-family:"Space Grotesk";font-weight:700;font-size:22px}
+  /* ===== Process ===== */
+  .process{padding:20vh 5vw;max-width:1440px;margin:0 auto}
+  .steps{margin-top:70px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+  .step{padding:34px 18px 0 0;position:relative}
+  html[dir="rtl"] .step{padding:34px 0 0 18px}
+  .step::before{content:"";position:absolute;top:-4px;inset-inline-start:0;width:7px;height:7px;background:var(--txt)}
   .step:last-child::before{background:var(--accent)}
-  .step h4{color:var(--navy);font-size:18px}
-  .step p{color:var(--muted);font-size:14.5px}
+  .step span{font-family:"Barlow";font-size:12px;letter-spacing:.3em;color:var(--dim)}
+  .step h3{margin-top:12px;font-size:20px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+  html[lang="ar"] .step h3{letter-spacing:0;font-weight:400}
+  .step p{margin-top:8px;font-size:14px;line-height:1.7;color:var(--dim);font-weight:300}
 
-  /* الأعمال */
-  .soon{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:50px 20px;text-align:center;color:var(--muted)}
+  /* ===== Contact ===== */
+  .contact .content{padding-bottom:16vh}
+  .mail{display:inline-block;margin-top:26px;font-family:"Barlow";font-weight:300;font-size:clamp(26px,4vw,52px);letter-spacing:.04em;direction:ltr;border-bottom:1px solid var(--line);transition:border-color .3s}
+  .mail:hover{border-color:var(--accent)}
 
-  /* التواصل */
-  .contact{background:var(--navy);color:#fff;border-radius:26px;padding:56px 30px;text-align:center}
-  .contact h2{font-size:32px;margin-bottom:10px}
-  .contact p{color:#C9D2E0;margin-bottom:26px}
-  .mail{direction:ltr;display:inline-block;font-family:"Space Grotesk";font-size:20px;margin-top:18px;color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
+  footer{max-width:1440px;margin:0 auto;padding:40px 5vw;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  html[lang="ar"] footer{letter-spacing:0}
 
-  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px}
+  /* reveal */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s ease}
+  .rv.in{opacity:1;transform:none}
 
-  /* الجوال */
-  @media (max-width:860px){
-    .links{display:none}
-    .hero{padding:60px 0 80px}
-    .hero .wrap{grid-template-columns:1fr}
-    .hero h1{font-size:34px}
-    .wall{max-width:320px}
-    .grid{grid-template-columns:1fr}
-    .flow{grid-template-columns:1fr 1fr}
-    section{padding:64px 0}
-    .head h2{font-size:28px}
+  @media (max-width:900px){
+    .menu{display:none}
+    .bar{height:70px}
+    .logo b{font-size:16px}
+    .art svg{width:92vw;inset-inline-end:4vw;inset-block-start:14%;opacity:.55}
+    .steps{grid-template-columns:1fr;border-top:0}
+    .step{padding:26px 0 26px 24px!important;border-inline-start:1px solid var(--line)}
+    html[dir="rtl"] .step{padding:26px 24px 26px 0!important}
+    .step::before{top:34px;inset-inline-start:-4px}
+    .num{top:96px}
   }
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.scroll{animation:none}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a href="#" class="brand" aria-label="بريكود - الرئيسية">
+<header id="hdr">
+  <div class="bar">
+    <a href="#top" class="logo" aria-label="Brickode">
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="15" fill="#132B4F"/>
-        <path d="M17 22 L9 32 L17 42" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M47 22 L55 32 L47 42" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="21" y="19" width="22" height="7" rx="2" fill="#E8590C"/>
-        <rect x="21" y="28.5" width="10" height="7" rx="2" fill="#fff"/>
-        <rect x="33" y="28.5" width="10" height="7" rx="2" fill="#fff"/>
-        <rect x="21" y="38" width="22" height="7" rx="2" fill="#fff" fill-opacity=".5"/>
+        <path d="M17 22 L9 32 L17 42" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M47 22 L55 32 L47 42" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="21" y="19" width="22" height="7" rx="1.5" fill="#E8590C"/>
+        <rect x="21" y="28.5" width="10" height="7" rx="1.5" fill="#fff"/>
+        <rect x="33" y="28.5" width="10" height="7" rx="1.5" fill="#fff"/>
+        <rect x="21" y="38" width="22" height="7" rx="1.5" fill="#fff" fill-opacity=".45"/>
       </svg>
-      <span class="word"><b>brick</b><span>ode</span></span>
+      <b>Brickode</b>
     </a>
-    <nav class="links">
-      <a href="#services">خدماتنا</a>
-      <a href="#how">طريقة العمل</a>
-      <a href="#work">أعمالنا</a>
-      <a href="#contact">تواصل معنا</a>
+    <nav class="menu">
+      <a href="#strategy" data-i="nav1"></a>
+      <a href="#build" data-i="nav2"></a>
+      <a href="#security" data-i="nav3"></a>
+      <a href="#embedded" data-i="nav4"></a>
+      <a href="#contact" data-i="nav5"></a>
     </nav>
-    <a href="#contact" class="btn">ابدأ مشروعك</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-l="ar" lang="ar">AR</button>
+      <button data-l="en" lang="en">EN</button>
+      <button data-l="fr" lang="fr">FR</button>
+    </div>
   </div>
 </header>
 
-<div class="hero">
-  <div class="wrap">
-    <div>
-      <span class="tag">من الفكرة إلى الانطلاق</span>
-      <h1>نبني مشروعك الرقمي<br><em>طوبة طوبة</em></h1>
-      <p>في بريكود ندرس فكرتك، ونبني موقعك أو تطبيقك من الصفر حتى يوم الانطلاق، ونحمي مواقع الشركات ونرفع مستوى أمانها.</p>
-      <div class="cta">
-        <a href="#contact" class="btn">احجز استشارة</a>
-        <a href="#services" class="btn ghost">اكتشف خدماتنا</a>
-      </div>
-    </div>
-    <div class="wall" aria-hidden="true">
-      <i class="w2 o"></i><i class="w2 h"></i>
-      <i></i><i class="w2 h"></i><i></i>
-      <i class="w2"></i><i class="w2 h"></i>
-      <i class="h"></i><i class="w2"></i><i class="h"></i>
-    </div>
+<!-- 00 · HERO -->
+<section class="panel" id="top">
+  <div class="art"><canvas id="sky" aria-hidden="true"></canvas></div>
+  <div class="shade"></div>
+  <div class="content">
+    <span class="kicker rv" data-i="k0"></span>
+    <h1 class="rv" data-i="h0"></h1>
+    <a href="#contact" class="cta rv" data-i="c0"></a>
   </div>
-</div>
+  <div class="scroll" aria-hidden="true"></div>
+</section>
 
-<section id="services">
-  <div class="wrap">
-    <div class="head">
-      <small>خدماتنا</small>
-      <h2>كل ما يحتاجه مشروعك في مكان واحد</h2>
-      <p>نرافقك في كل مرحلة، من أول فكرة إلى ما بعد الإطلاق.</p>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div>
-        <h3>الاستشارات التقنية</h3>
-        <p>نجلس معك ونفهم هدفك، ونقترح الحل التقني الأنسب لمشروعك وميزانيتك.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
-        <h3>دراسة الفكرة</h3>
-        <p>نحلّل فكرتك ونرسم خطتها: المزايا، والمراحل، والتقنيات المطلوبة قبل البدء.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M10 9l-2 2 2 2M14 9l2 2-2 2"/></svg></div>
-        <h3>بناء المواقع</h3>
-        <p>مواقع سريعة واحترافية تعمل على الجوال والكمبيوتر، من التصميم حتى النشر.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
-        <h3>بناء التطبيقات</h3>
-        <p>تطبيقات عملية وسهلة الاستخدام، نبنيها معك من الفكرة حتى الانطلاق.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
-        <h3>إصلاح المشاكل البرمجية</h3>
-        <p>نكتشف الأعطال والبطء في مواقع الشركات ونعالجها حتى يعمل الموقع بكفاءة.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>رفع مستوى الأمان</h3>
-        <p>نفحص موقعك ونسدّ ثغراته، ونرفع حمايته وحماية بيانات عملائك إلى أعلى المستويات.</p>
-      </div>
-    </div>
-    <div class="grid" style="grid-template-columns:1fr;margin-top:20px">
-      <div class="card partner">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
-        <h3>شريك في هندسة الأنظمة المدمجة</h3>
-        <p>نساهم كشريك تقني في مشاريع الأنظمة المدمجة والأجهزة الذكية، من البرمجة إلى ربط القطع الإلكترونية.</p>
-      </div>
-    </div>
+<!-- 01 · STRATEGY -->
+<section class="panel" id="strategy">
+  <div class="art">
+    <svg viewBox="0 0 600 600" aria-hidden="true">
+      <circle class="stroke faint" cx="300" cy="300" r="250"/>
+      <circle class="stroke faint" cx="300" cy="300" r="180"/>
+      <circle class="stroke" cx="300" cy="300" r="110"/>
+      <path class="stroke faint" d="M300 20 V580 M20 300 H580"/>
+      <path class="stroke faint" d="M102 102 L498 498 M498 102 L102 498"/>
+      <circle class="stroke hot glow" cx="300" cy="190" r="6"/>
+      <path class="stroke hot" d="M300 300 L300 196"/>
+    </svg>
+  </div>
+  <div class="shade"></div>
+  <span class="num">01</span>
+  <div class="content">
+    <span class="kicker rv" data-i="k1"></span>
+    <h2 class="rv" data-i="h1"></h2>
+    <p class="lead rv" data-i="p1"></p>
+    <a href="#contact" class="cta rv" data-i="c1"></a>
   </div>
 </section>
 
-<section id="how" class="steps">
-  <div class="wrap">
-    <div class="head">
-      <small>طريقة العمل</small>
-      <h2>خمس خطوات من الفكرة إلى الانطلاق</h2>
-    </div>
-    <div class="flow">
-      <div class="step"><h4>الفكرة</h4><p>نسمع منك ونفهم هدفك</p></div>
-      <div class="step"><h4>الدراسة</h4><p>نخطط المزايا والمراحل</p></div>
-      <div class="step"><h4>التصميم</h4><p>نرسم الشكل وتعتمده</p></div>
-      <div class="step"><h4>البناء</h4><p>نبرمج ونختبر ونؤمّن</p></div>
-      <div class="step"><h4>الانطلاق</h4><p>ننشر ونتابع بعد الإطلاق</p></div>
-    </div>
+<!-- 02 · BUILD -->
+<section class="panel" id="build">
+  <div class="art">
+    <svg viewBox="0 0 640 520" aria-hidden="true">
+      <g transform="translate(40 40)">
+        <rect class="stroke" x="0" y="0" width="560" height="360" rx="6"/>
+        <path class="stroke faint" d="M0 34 H560"/>
+        <rect class="stroke faint" x="30" y="70" width="240" height="20"/>
+        <rect class="stroke faint" x="30" y="104" width="180" height="12"/>
+        <rect class="stroke hot glow" x="30" y="140" width="110" height="34"/>
+        <rect class="stroke faint" x="320" y="70" width="210" height="250"/>
+        <rect class="stroke" x="420" y="190" width="150" height="250" rx="16" fill="#000"/>
+        <path class="stroke faint" d="M470 214 H520"/>
+        <rect class="stroke faint" x="440" y="240" width="110" height="70"/>
+        <rect class="stroke faint" x="440" y="324" width="80" height="10"/>
+      </g>
+    </svg>
+  </div>
+  <div class="shade"></div>
+  <span class="num">02</span>
+  <div class="content">
+    <span class="kicker rv" data-i="k2"></span>
+    <h2 class="rv" data-i="h2"></h2>
+    <p class="lead rv" data-i="p2"></p>
+    <a href="#contact" class="cta rv" data-i="c1"></a>
   </div>
 </section>
 
-<section id="work">
-  <div class="wrap">
-    <div class="head">
-      <small>أعمالنا</small>
-      <h2>مشاريع بنيناها</h2>
-    </div>
-    <div class="soon">نضيف أعمالنا هنا قريباً</div>
+<!-- 03 · SECURITY -->
+<section class="panel" id="security">
+  <div class="art">
+    <svg viewBox="0 0 600 600" aria-hidden="true">
+      <path class="stroke" d="M300 70 L480 135 V290 C480 400 400 480 300 520 C200 480 120 400 120 290 V135 Z"/>
+      <path class="stroke faint" d="M300 120 L440 170 V292 C440 380 378 444 300 476 C222 444 160 380 160 292 V170 Z"/>
+      <path class="stroke hot glow" d="M240 300 L285 345 L370 255"/>
+      <path class="stroke faint" d="M40 300 H110 M490 300 H560 M300 20 V60"/>
+    </svg>
+  </div>
+  <div class="shade"></div>
+  <span class="num">03</span>
+  <div class="content">
+    <span class="kicker rv" data-i="k3"></span>
+    <h2 class="rv" data-i="h3"></h2>
+    <p class="lead rv" data-i="p3"></p>
+    <a href="#contact" class="cta rv" data-i="c1"></a>
   </div>
 </section>
 
-<section id="contact" style="padding-top:0">
-  <div class="wrap">
-    <div class="contact">
-      <h2>عندك فكرة؟ خلنا نبنيها معك</h2>
-      <p>راسلنا واحكِ لنا عن مشروعك، ونرد عليك في أقرب وقت.</p>
-      <a href="mailto:brickode@outlook.sa" class="btn">راسلنا بالإيميل</a><br>
-      <a href="mailto:brickode@outlook.sa" class="mail">brickode@outlook.sa</a>
-    </div>
+<!-- 04 · EMBEDDED -->
+<section class="panel" id="embedded">
+  <div class="art">
+    <svg viewBox="0 0 600 600" aria-hidden="true">
+      <rect class="stroke" x="190" y="190" width="220" height="220" rx="10"/>
+      <rect class="stroke faint" x="240" y="240" width="120" height="120"/>
+      <rect class="stroke hot glow" x="280" y="280" width="40" height="40"/>
+      <path class="stroke faint" d="M230 190 V100 M270 190 V60 M330 190 V60 M370 190 V100 M230 410 V500 M270 410 V540 M330 410 V540 M370 410 V500 M190 230 H100 M190 270 H60 M190 330 H60 M190 370 H100 M410 230 H500 M410 270 H540 M410 330 H540 M410 370 H500"/>
+      <circle class="stroke" cx="270" cy="56" r="4"/><circle class="stroke" cx="540" cy="330" r="4"/><circle class="stroke" cx="60" cy="270" r="4"/><circle class="stroke hot" cx="330" cy="544" r="4"/>
+    </svg>
+  </div>
+  <div class="shade"></div>
+  <span class="num">04</span>
+  <div class="content">
+    <span class="kicker rv" data-i="k4"></span>
+    <h2 class="rv" data-i="h4"></h2>
+    <p class="lead rv" data-i="p4"></p>
+    <a href="#contact" class="cta rv" data-i="c1"></a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <span class="kicker rv" data-i="k5"></span>
+  <h2 class="rv" data-i="h5"></h2>
+  <div class="steps">
+    <div class="step rv"><span>01</span><h3 data-i="s1"></h3><p data-i="s1p"></p></div>
+    <div class="step rv"><span>02</span><h3 data-i="s2"></h3><p data-i="s2p"></p></div>
+    <div class="step rv"><span>03</span><h3 data-i="s3"></h3><p data-i="s3p"></p></div>
+    <div class="step rv"><span>04</span><h3 data-i="s4"></h3><p data-i="s4p"></p></div>
+    <div class="step rv"><span>05</span><h3 data-i="s5"></h3><p data-i="s5p"></p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="panel contact" id="contact">
+  <div class="art">
+    <svg viewBox="0 0 600 600" aria-hidden="true">
+      <path class="stroke faint" d="M60 560 L300 80 L540 560"/>
+      <path class="stroke faint" d="M150 380 H450"/>
+      <circle class="stroke hot glow" cx="300" cy="80" r="7"/>
+    </svg>
+  </div>
+  <div class="shade"></div>
+  <div class="content">
+    <span class="kicker rv" data-i="k6"></span>
+    <h2 class="rv" data-i="h6"></h2>
+    <a href="mailto:brickode@outlook.sa" class="mail rv">brickode@outlook.sa</a>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">© 2026 بريكود Brickode — جميع الحقوق محفوظة</div>
+  <span>© 2026 Brickode</span>
+  <span data-i="foot"></span>
 </footer>
 
+<script>
+/* ---------- Translations ---------- */
+const T = {
+  ar:{dir:"rtl",
+    nav1:"الاستراتيجية",nav2:"التطوير",nav3:"الأمن",nav4:"الأنظمة المدمجة",nav5:"تواصل",
+    k0:"من الفكرة إلى الانطلاق",h0:"نبني الفكرةَ لَبِنةً لَبِنة",c0:"ابدأ مشروعك",
+    k1:"الاستشارات ودراسة الأفكار",h1:"كلُّ إنجازٍ يبدأ بفكرةٍ واضحة",p1:"نحلّل الفكرة ونرسم خطتها التقنية قبل أن يُكتب سطرٌ واحد من الشيفرة.",c1:"تواصل معنا",
+    k2:"المواقع والتطبيقات",h2:"من التصوّر إلى المنصّة",p2:"نصمّم المواقع والتطبيقات ونبنيها بإتقان، منذ الفكرة الأولى حتى يوم الإطلاق.",
+    k3:"الأمن والتحسين",h3:"حمايةٌ لا تقبل المساومة",p3:"نعالج الأعطال البرمجية في مواقع المؤسسات، ونرفع مستوى أمانها إلى أعلى المعايير.",
+    k4:"شريكٌ في الهندسة",h4:"حيث تلتقي الشيفرة بالدائرة",p4:"نشارك في مشاريع الأنظمة المدمجة والأجهزة الذكية، من البرمجة إلى التكامل مع العتاد.",
+    k5:"المنهجية",h5:"خمس مراحل نحو الانطلاق",
+    s1:"الفكرة",s1p:"فهمُ الهدف والرؤية",s2:"الدراسة",s2p:"تخطيطُ المزايا والمراحل",s3:"التصميم",s3p:"رسمُ التجربة واعتمادها",s4:"البناء",s4p:"البرمجة والاختبار والتأمين",s5:"الانطلاق",s5p:"الإطلاق والمتابعة",
+    k6:"تواصل",h6:"لنبنِ معاً ما يليق بطموحك",foot:"من الفكرة إلى الانطلاق"},
+  en:{dir:"ltr",
+    nav1:"Strategy",nav2:"Development",nav3:"Security",nav4:"Embedded",nav5:"Contact",
+    k0:"From idea to launch",h0:"Built brick by brick",c0:"Start your project",
+    k1:"Consulting & idea studies",h1:"Every achievement begins with a clear idea",p1:"We analyse your idea and chart its technical path before a single line of code is written.",c1:"Contact us",
+    k2:"Websites & applications",h2:"From vision to platform",p2:"We design and engineer websites and applications with precision, from first concept to launch day.",
+    k3:"Security & optimisation",h3:"Uncompromising protection",p3:"We resolve software issues in corporate websites and raise their security to the highest standards.",
+    k4:"Engineering partner",h4:"Where code meets circuitry",p4:"We contribute to embedded systems and smart-device projects, from firmware to hardware integration.",
+    k5:"Method",h5:"Five stages to launch",
+    s1:"Idea",s1p:"Understanding the vision",s2:"Study",s2p:"Planning features and phases",s3:"Design",s3p:"Shaping the experience",s4:"Build",s4p:"Code, test and secure",s5:"Launch",s5p:"Release and follow-through",
+    k6:"Contact",h6:"Let us build what your ambition deserves",foot:"From idea to launch"},
+  fr:{dir:"ltr",
+    nav1:"Stratégie",nav2:"Développement",nav3:"Sécurité",nav4:"Systèmes embarqués",nav5:"Contact",
+    k0:"De l'idée au lancement",h0:"Bâtir, brique par brique",c0:"Lancer votre projet",
+    k1:"Conseil & étude d'idées",h1:"Toute réussite commence par une idée claire",p1:"Nous analysons votre idée et traçons sa feuille de route technique avant la première ligne de code.",c1:"Nous contacter",
+    k2:"Sites web & applications",h2:"De la vision à la plateforme",p2:"Nous concevons et réalisons sites et applications avec exigence, du premier concept au jour du lancement.",
+    k3:"Sécurité & optimisation",h3:"Une protection sans compromis",p3:"Nous corrigeons les défaillances logicielles des sites d'entreprise et portons leur sécurité au plus haut niveau.",
+    k4:"Partenaire d'ingénierie",h4:"Là où le code rencontre le circuit",p4:"Nous participons aux projets de systèmes embarqués et d'objets intelligents, du micrologiciel à l'intégration matérielle.",
+    k5:"Méthode",h5:"Cinq étapes vers le lancement",
+    s1:"Idée",s1p:"Comprendre la vision",s2:"Étude",s2p:"Planifier fonctions et phases",s3:"Conception",s3p:"Façonner l'expérience",s4:"Réalisation",s4p:"Coder, tester, sécuriser",s5:"Lancement",s5p:"Mise en ligne et suivi",
+    k6:"Contact",h6:"Bâtissons ensemble ce que mérite votre ambition",foot:"De l'idée au lancement"}
+};
+
+function setLang(l){
+  const d = T[l] || T.ar;
+  document.documentElement.lang = l;
+  document.documentElement.dir = d.dir;
+  document.querySelectorAll("[data-i]").forEach(el => { el.textContent = d[el.dataset.i] || ""; });
+  document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.l === l));
+  try { localStorage.setItem("bk-lang", l); } catch(e) {}
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+
+let start = "ar";
+try {
+  const saved = localStorage.getItem("bk-lang");
+  if (saved && T[saved]) start = saved;
+  else { const n = (navigator.language || "ar").slice(0,2); if (T[n]) start = n; }
+} catch(e) {}
+setLang(start);
+
+/* ---------- Header background on scroll ---------- */
+const hdr = document.getElementById("hdr");
+addEventListener("scroll", () => hdr.classList.toggle("solid", scrollY > 40), {passive:true});
+
+/* ---------- Reveal on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll(".rv").forEach((el,i) => { el.style.transitionDelay = (i % 4) * 0.12 + "s"; io.observe(el); });
+
+/* ---------- Hero: slow star field ---------- */
+const cv = document.getElementById("sky"), cx = cv.getContext("2d");
+let W, H, stars = [];
+function size(){
+  const r = devicePixelRatio || 1;
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * r; cv.height = H * r; cx.setTransform(r,0,0,r,0,0);
+  stars = Array.from({length: Math.round(W * H / 5200)}, () => ({x:Math.random()*W, y:Math.random()*H, z:Math.random()*.9+.1}));
+}
+function draw(){
+  cx.clearRect(0,0,W,H);
+  const g = cx.createRadialGradient(W*.5, H*1.15, 0, W*.5, H*1.15, H*.95);
+  g.addColorStop(0,"rgba(232,89,12,.42)"); g.addColorStop(1,"rgba(0,0,0,0)");
+  cx.fillStyle = g; cx.fillRect(0,0,W,H);
+  for (const s of stars){
+    s.y -= s.z * .18; if (s.y < 0){ s.y = H; s.x = Math.random()*W; }
+    cx.fillStyle = "rgba(255,255,255," + (s.z * .85) + ")";
+    cx.fillRect(s.x, s.y, s.z * 1.6, s.z * 1.6);
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(draw);
+}
+size(); draw(); addEventListener("resize", size);
+</script>
 </body>
 </html>
