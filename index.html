@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23000'/%3E%3Crect x='21' y='19' width='22' height='7' rx='2' fill='%23E8590C'/%3E%3Crect x='21' y='28.5' width='10' height='7' rx='2' fill='white'/%3E%3Crect x='33' y='28.5' width='10' height='7' rx='2' fill='white'/%3E%3Crect x='21' y='38' width='22' height='7' rx='2' fill='white' fill-opacity='.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@300;400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{--accent:#FF6A1A;--txt:#FFFFFF;--dim:rgba(235,240,250,.80);--line:rgba(255,255,255,.26);--bg:#0B1222;--bg2:#111A2E;--bg3:#16213A}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -107,7 +107,29 @@
   html[lang="ar"] .work .go{letter-spacing:0;font-size:14px}
   .work .go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
   html[dir="rtl"] .work .go svg{transform:scaleX(-1)}
-  .work.next{border-style:dashed;align-items:center;justify-content:center;text-align:center;color:var(--dim)}
+  .work.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding:0;min-height:420px;border-color:rgba(212,175,95,.35)}
+  .work.feature::before{display:none}
+  .work.feature:hover{border-color:#D4AF5F;box-shadow:0 20px 60px rgba(0,0,0,.35),0 0 0 1px rgba(212,175,95,.25)}
+  .ansar-panel{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:radial-gradient(circle at 50% 45%,#3E6553 0%,#24402F 45%,#142219 100%)}
+  .ansar-panel::before{content:"";position:absolute;inset:-50%;opacity:.5;
+    background-image:linear-gradient(45deg,rgba(212,175,95,.10) 25%,transparent 25%,transparent 75%,rgba(212,175,95,.10) 75%),linear-gradient(45deg,rgba(212,175,95,.10) 25%,transparent 25%,transparent 75%,rgba(212,175,95,.10) 75%);
+    background-size:34px 34px;background-position:0 0,17px 17px;transform:rotate(0deg);
+    -webkit-mask-image:radial-gradient(circle,#000 20%,transparent 65%);mask-image:radial-gradient(circle,#000 20%,transparent 65%)}
+  .ansar-panel::after{content:"";position:absolute;inset:22px;border:1px solid rgba(212,175,95,.35);border-radius:28px}
+  .ansar-mark{position:relative;width:50%;aspect-ratio:819/642;
+    -webkit-mask:url(assets/ansar-mark.png) center/contain no-repeat;mask:url(assets/ansar-mark.png) center/contain no-repeat;
+    background:linear-gradient(115deg,#B48A38 0%,#E9CD86 30%,#FFF3C9 45%,#E9CD86 60%,#B48A38 100%);background-size:250% 100%;
+    animation:sheen 7s ease-in-out infinite;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+  @keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+  .work.feature .info{position:relative;display:flex;flex-direction:column;justify-content:center;padding:44px}
+  .work.feature .tag{color:#D4AF5F}
+  .work.feature .name{position:relative;margin-top:14px;font-family:"Amiri",serif;font-weight:700;font-size:clamp(26px,2.6vw,38px);line-height:1.5}
+  html[lang="en"] .work.feature .name,html[lang="fr"] .work.feature .name{font-family:"Barlow";font-weight:600;line-height:1.25;letter-spacing:.01em}
+  .work.feature .desc{position:relative;margin-top:14px;font-size:16px;line-height:1.9;color:var(--dim);max-width:520px}
+  .work.feature .site{font-size:15px;font-weight:500;letter-spacing:.12em;color:var(--dim);margin-top:22px}
+  .work.feature:hover .go{color:#D4AF5F}
+  .work.next{grid-column:1/-1;min-height:150px;border-style:dashed;align-items:center;justify-content:center;text-align:center;color:var(--dim)}
   .work.next::before{display:none}
 
   /* ===== Contact ===== */
@@ -135,6 +157,9 @@
     .hero-media{inset:auto 0;top:14vh;aspect-ratio:16/9;height:auto}
     .hero-media video{object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 75%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 75%,transparent)}
     .works-grid{grid-template-columns:1fr}
+    .work.feature{grid-template-columns:1fr}
+    .ansar-panel{min-height:280px}
+    .work.feature .info{padding:30px 24px}
     .hands img{width:190%;max-width:none;transform:translateY(-32%)}
   }
   @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.scroll{animation:none}}
@@ -272,10 +297,15 @@
   <span class="kicker rv" data-i="k7"></span>
   <h2 class="rv" data-i="h7"></h2>
   <div class="works-grid">
-    <a class="work rv" href="https://www.oswkh.com" target="_blank" rel="noopener">
-      <span class="tag" data-i="w1t"></span>
-      <span class="site">oswkh.com</span>
-      <span class="go"><span data-i="visit"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+    <a class="work feature rv" href="https://www.oswkh.com" target="_blank" rel="noopener">
+      <div class="ansar-panel"><div class="ansar-mark" role="img" aria-label="شعار قبيلة الأنصار"></div></div>
+      <div class="info">
+        <span class="tag" data-i="w1t"></span>
+        <span class="name" data-i="w1n"></span>
+        <span class="desc" data-i="w1d"></span>
+        <span class="site">oswkh.com</span>
+        <span class="go"><span data-i="visit"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </div>
     </a>
     <div class="work next rv"><span data-i="w2"></span></div>
   </div>
@@ -328,7 +358,7 @@ const T = {
     k4:"شريكٌ في الهندسة",h4:"حيث تلتقي الشيفرة بالدائرة",p4:"نشارك في مشاريع الأنظمة المدمجة والأجهزة الذكية، من البرمجة إلى التكامل مع العتاد.",
     k5:"المنهجية",h5:"خمس مراحل نحو الانطلاق",
     s1:"الفكرة",s1p:"فهمُ الهدف والرؤية",s2:"الدراسة",s2p:"تخطيطُ المزايا والمراحل",s3:"التصميم",s3p:"رسمُ التجربة واعتمادها",s4:"البناء",s4p:"البرمجة والاختبار والتأمين",s5:"الانطلاق",s5p:"الإطلاق والمتابعة",
-    k7:"أعمالنا",h7:"مشاريع أنجزناها",w1t:"موقع إلكتروني",visit:"زيارة الموقع",w2:"المشروع القادم قد يكون مشروعك",nav6:"أعمالنا",
+    k7:"أعمالنا",h7:"مشاريع أنجزناها",w1t:"موقع إلكتروني",w1n:"موقع قبيلة الأنصار الرسمي في المملكة العربية السعودية",w1d:"المنصّة الرسمية لقبيلة الأنصار من الأوس والخزرج؛ تجمع أخبار القبيلة وأشعارها وأعلامها ومقالاتها وكتبها في منصّةٍ واحدة تليق بتاريخها العريق.",visit:"زيارة الموقع",w2:"المشروع القادم قد يكون مشروعك",nav6:"أعمالنا",
     k6:"تواصل",h6:"لنبنِ معاً ما يليق بطموحك",foot:"من الفكرة إلى الانطلاق"},
   en:{dir:"ltr",
     nav1:"Strategy",nav2:"Development",nav3:"Security",nav4:"Embedded",nav5:"Contact",
@@ -339,7 +369,7 @@ const T = {
     k4:"Engineering partner",h4:"Where code meets circuitry",p4:"We contribute to embedded systems and smart-device projects, from firmware to hardware integration.",
     k5:"Method",h5:"Five stages to launch",
     s1:"Idea",s1p:"Understanding the vision",s2:"Study",s2p:"Planning features and phases",s3:"Design",s3p:"Shaping the experience",s4:"Build",s4p:"Code, test and secure",s5:"Launch",s5p:"Release and follow-through",
-    k7:"Our work",h7:"Projects we have delivered",w1t:"Website",visit:"Visit site",w2:"The next project could be yours",nav6:"Work",
+    k7:"Our work",h7:"Projects we have delivered",w1t:"Website",w1n:"Official Website of the Al-Ansar Tribe in Saudi Arabia",w1d:"The official platform of the Al-Ansar tribe of Aws and Khazraj, bringing together its news, poetry, notable figures, articles and books in one place worthy of its heritage.",visit:"Visit site",w2:"The next project could be yours",nav6:"Work",
     k6:"Contact",h6:"Let us build what your ambition deserves",foot:"From idea to launch"},
   fr:{dir:"ltr",
     nav1:"Stratégie",nav2:"Développement",nav3:"Sécurité",nav4:"Systèmes embarqués",nav5:"Contact",
@@ -350,7 +380,7 @@ const T = {
     k4:"Partenaire d'ingénierie",h4:"Là où le code rencontre le circuit",p4:"Nous participons aux projets de systèmes embarqués et d'objets intelligents, du micrologiciel à l'intégration matérielle.",
     k5:"Méthode",h5:"Cinq étapes vers le lancement",
     s1:"Idée",s1p:"Comprendre la vision",s2:"Étude",s2p:"Planifier fonctions et phases",s3:"Conception",s3p:"Façonner l'expérience",s4:"Réalisation",s4p:"Coder, tester, sécuriser",s5:"Lancement",s5p:"Mise en ligne et suivi",
-    k7:"Nos réalisations",h7:"Projets réalisés",w1t:"Site web",visit:"Voir le site",w2:"Le prochain projet pourrait être le vôtre",nav6:"Réalisations",
+    k7:"Nos réalisations",h7:"Projets réalisés",w1t:"Site web",w1n:"Site officiel de la tribu Al-Ansar en Arabie saoudite",w1d:"La plateforme officielle de la tribu Al-Ansar, issue des Aws et des Khazraj, réunissant ses actualités, sa poésie, ses figures illustres, ses articles et ses ouvrages en un seul lieu, à la hauteur de son héritage.",visit:"Voir le site",w2:"Le prochain projet pourrait être le vôtre",nav6:"Réalisations",
     k6:"Contact",h6:"Bâtissons ensemble ce que mérite votre ambition",foot:"De l'idée au lancement"}
 };
 
