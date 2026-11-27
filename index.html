@@ -68,9 +68,8 @@
   .stroke.hot{stroke:var(--accent);stroke-width:2.2}
   .glow{filter:drop-shadow(0 0 18px rgba(232,89,12,.55))}
   /* hero video */
-  .hero-media{position:absolute;inset:-4%;z-index:0;overflow:hidden}
-  .hero-media video{width:100%;height:100%;object-fit:cover;filter:saturate(1.15) brightness(.9) contrast(1.05);animation:drift 28s ease-in-out infinite alternate}
-  @keyframes drift{from{transform:scale(1.05) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(-2%,-2%,0)}}
+  .hero-media{position:absolute;inset:0;z-index:0;overflow:hidden}
+  .hero-media video{width:100%;height:100%;object-fit:cover;filter:saturate(1.15) brightness(.9) contrast(1.05);}
   .hero-veil{position:absolute;inset:0;z-index:1;background:
     linear-gradient(to top,var(--bg) 0%,rgba(11,18,34,.5) 40%,rgba(11,18,34,.2) 70%,rgba(11,18,34,.6) 100%),
     radial-gradient(ellipse at center,transparent 40%,rgba(11,18,34,.7) 100%)}
@@ -94,6 +93,23 @@
   html[lang="ar"] .step h3{letter-spacing:0;font-weight:600}
   .step p{margin-top:8px;font-size:15px;line-height:1.7;color:var(--dim);font-weight:400}
 
+  /* ===== Works ===== */
+  .works{padding:18vh 5vw;max-width:1440px;margin:0 auto}
+  .works-grid{margin-top:60px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+  .work{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:340px;padding:34px;border:1px solid var(--line);background:linear-gradient(145deg,var(--bg3),var(--bg2));overflow:hidden;transition:border-color .3s,transform .3s}
+  .work::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse at 70% 20%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 70% 20%,#000,transparent 70%)}
+  .work:hover{border-color:var(--accent);transform:translateY(-4px)}
+  .work .tag{position:relative;font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+  html[lang="ar"] .work .tag{letter-spacing:0;font-size:13px}
+  .work .site{position:relative;margin-top:12px;font-family:"Barlow";font-weight:600;font-size:clamp(30px,3.4vw,46px);letter-spacing:.02em;direction:ltr;text-align:start}
+  html[dir="rtl"] .work .site{text-align:right}
+  .work .go{position:relative;margin-top:22px;display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+  html[lang="ar"] .work .go{letter-spacing:0;font-size:14px}
+  .work .go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+  html[dir="rtl"] .work .go svg{transform:scaleX(-1)}
+  .work.next{border-style:dashed;align-items:center;justify-content:center;text-align:center;color:var(--dim)}
+  .work.next::before{display:none}
+
   /* ===== Contact ===== */
   .contact .content{padding-bottom:16vh}
   .mail{display:inline-block;margin-top:26px;font-family:"Barlow";font-weight:500;font-size:clamp(26px,4vw,52px);letter-spacing:.04em;direction:ltr;border-bottom:1px solid var(--line);transition:border-color .3s}
@@ -116,6 +132,9 @@
     html[dir="rtl"] .step{padding:26px 24px 26px 0!important}
     .step::before{top:34px;inset-inline-start:-4px}
     .num{top:96px}
+    .hero-media{inset:auto 0;top:14vh;aspect-ratio:16/9;height:auto}
+    .hero-media video{object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 75%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 75%,transparent)}
+    .works-grid{grid-template-columns:1fr}
     .hands img{width:190%;max-width:none;transform:translateY(-32%)}
   }
   @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.scroll{animation:none}}
@@ -141,6 +160,7 @@
       <a href="#build" data-i="nav2"></a>
       <a href="#security" data-i="nav3"></a>
       <a href="#embedded" data-i="nav4"></a>
+      <a href="#works" data-i="nav6"></a>
       <a href="#contact" data-i="nav5"></a>
     </nav>
     <div class="langs" role="group" aria-label="Language">
@@ -247,6 +267,20 @@
   </div>
 </section>
 
+<!-- WORKS -->
+<section class="works" id="works">
+  <span class="kicker rv" data-i="k7"></span>
+  <h2 class="rv" data-i="h7"></h2>
+  <div class="works-grid">
+    <a class="work rv" href="https://www.oswkh.com" target="_blank" rel="noopener">
+      <span class="tag" data-i="w1t"></span>
+      <span class="site">oswkh.com</span>
+      <span class="go"><span data-i="visit"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+    </a>
+    <div class="work next rv"><span data-i="w2"></span></div>
+  </div>
+</section>
+
 <!-- PROCESS -->
 <div class="process-wrap"><section class="process" id="process">
   <span class="kicker rv" data-i="k5"></span>
@@ -294,6 +328,7 @@ const T = {
     k4:"شريكٌ في الهندسة",h4:"حيث تلتقي الشيفرة بالدائرة",p4:"نشارك في مشاريع الأنظمة المدمجة والأجهزة الذكية، من البرمجة إلى التكامل مع العتاد.",
     k5:"المنهجية",h5:"خمس مراحل نحو الانطلاق",
     s1:"الفكرة",s1p:"فهمُ الهدف والرؤية",s2:"الدراسة",s2p:"تخطيطُ المزايا والمراحل",s3:"التصميم",s3p:"رسمُ التجربة واعتمادها",s4:"البناء",s4p:"البرمجة والاختبار والتأمين",s5:"الانطلاق",s5p:"الإطلاق والمتابعة",
+    k7:"أعمالنا",h7:"مشاريع أنجزناها",w1t:"موقع إلكتروني",visit:"زيارة الموقع",w2:"المشروع القادم قد يكون مشروعك",nav6:"أعمالنا",
     k6:"تواصل",h6:"لنبنِ معاً ما يليق بطموحك",foot:"من الفكرة إلى الانطلاق"},
   en:{dir:"ltr",
     nav1:"Strategy",nav2:"Development",nav3:"Security",nav4:"Embedded",nav5:"Contact",
@@ -304,6 +339,7 @@ const T = {
     k4:"Engineering partner",h4:"Where code meets circuitry",p4:"We contribute to embedded systems and smart-device projects, from firmware to hardware integration.",
     k5:"Method",h5:"Five stages to launch",
     s1:"Idea",s1p:"Understanding the vision",s2:"Study",s2p:"Planning features and phases",s3:"Design",s3p:"Shaping the experience",s4:"Build",s4p:"Code, test and secure",s5:"Launch",s5p:"Release and follow-through",
+    k7:"Our work",h7:"Projects we have delivered",w1t:"Website",visit:"Visit site",w2:"The next project could be yours",nav6:"Work",
     k6:"Contact",h6:"Let us build what your ambition deserves",foot:"From idea to launch"},
   fr:{dir:"ltr",
     nav1:"Stratégie",nav2:"Développement",nav3:"Sécurité",nav4:"Systèmes embarqués",nav5:"Contact",
@@ -314,6 +350,7 @@ const T = {
     k4:"Partenaire d'ingénierie",h4:"Là où le code rencontre le circuit",p4:"Nous participons aux projets de systèmes embarqués et d'objets intelligents, du micrologiciel à l'intégration matérielle.",
     k5:"Méthode",h5:"Cinq étapes vers le lancement",
     s1:"Idée",s1p:"Comprendre la vision",s2:"Étude",s2p:"Planifier fonctions et phases",s3:"Conception",s3p:"Façonner l'expérience",s4:"Réalisation",s4p:"Coder, tester, sécuriser",s5:"Lancement",s5p:"Mise en ligne et suivi",
+    k7:"Nos réalisations",h7:"Projets réalisés",w1t:"Site web",visit:"Voir le site",w2:"Le prochain projet pourrait être le vôtre",nav6:"Réalisations",
     k6:"Contact",h6:"Bâtissons ensemble ce que mérite votre ambition",foot:"De l'idée au lancement"}
 };
 
